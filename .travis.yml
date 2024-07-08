@@ -29,6 +29,6 @@ deploy:
   # Push release to oss
   - provider: script
     skip_cleanup: true
-    script: mvn -Drat.ignoreErrors=true --file pom.xml --settings .settings.xml deploy -DskipTests=true -Prelease-sign-artifacts -V
+    script: mvn -Drat.ignoreErrors=true --file pom.xml --settings .settings.xml deploy -DskipTests=true javadoc:javadoc -Prelease-sign-artifacts -V
     on:
       tags: true
