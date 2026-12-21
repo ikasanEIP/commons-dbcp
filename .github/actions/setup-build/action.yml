@@ -20,6 +20,11 @@ runs:
         distribution: temurin
         java-version: ${{ inputs.java-version }}
         cache: maven
+        # .settings.xml decides which repositories artifacts come from. Maven only uses a cached artifact that came
+        # from a repository it still knows, so a change there needs a fresh cache.
+        cache-dependency-path: |
+          pom.xml
+          .settings.xml
 
     - name: Cache Maven ${{ inputs.maven-version }}
       id: maven-cache
