@@ -26,6 +26,9 @@ concurrency:
 
 env:
   JAVA_VERSION: '17'
+  # Maven Central rate-limits the shared GitHub runner addresses with 429 Too Many Requests. Retry longer than the
+  # resolver's default of 3 tries 5 seconds apart. Maven 3.9 adds MAVEN_ARGS to every mvn command.
+  MAVEN_ARGS: -Daether.connector.http.retryHandler.count=10 -Daether.connector.http.retryHandler.interval=10000
 
 jobs:
   build:
